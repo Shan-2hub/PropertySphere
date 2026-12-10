@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: propertiesphere-web
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: propertiesphere-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: propertiesphere-redis
+          property: connectionString
+      - key: REDIS_KEY_PREFIX
+        value: propertiesphere:
+      - key: DB_SCHEMA
+        value: propertiesphere
+  - type: keyvalue
+    name: propertiesphere-redis
+    plan: free
+    region: singapore
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
+databases:
+  - name: propertiesphere-postgres
+    plan: free
+    region: singapore
+    databaseName: propertiesphere
+    user: propertiesphere_user
+    postgresMajorVersion: 16
+    ipAllowList: []

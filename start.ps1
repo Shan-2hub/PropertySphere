@@ -1,0 +1,1 @@
+$ErrorActionPreference = "Stop"\n$node = Get-Command node -ErrorAction SilentlyContinue\nif (-not $node) { Write-Host "Node.js 18+ is required. Install from https://nodejs.org/" -ForegroundColor Red; exit 1 }\nWrite-Host "Starting PropertySphere at http://localhost:3713" -ForegroundColor Green\nnode server.js\n
