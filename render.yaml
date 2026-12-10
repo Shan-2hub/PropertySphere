@@ -23,7 +23,7 @@ services:
           name: propertiesphere-redis
           property: connectionString
       - key: REDIS_KEY_PREFIX
-        value: propertiesphere:
+        value: "propertiesphere:"
       - key: DB_SCHEMA
         value: propertiesphere
   - type: keyvalue
