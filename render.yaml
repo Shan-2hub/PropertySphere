@@ -18,6 +18,6 @@ services:
       - key: REDIS_URL
         sync: false
       - key: REDIS_KEY_PREFIX
-        value: propertiesphere:
+        value: "propertiesphere:"
       - key: DB_SCHEMA
         value: propertiesphere
