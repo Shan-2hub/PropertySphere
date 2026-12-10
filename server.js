@@ -23,6 +23,8 @@ function validEmail(s){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);}
 function safeEqualPassword(password,user){const candidate=Buffer.from(hashPassword(password,user.salt),'hex');const actual=Buffer.from(user.passwordHash,'hex');return candidate.length===actual.length&&crypto.timingSafeEqual(candidate,actual);}
 async function initStore(){
  if(process.env.NODE_ENV==='production'&&(!process.env.SESSION_SECRET||process.env.SESSION_SECRET.length<32))throw new Error('SESSION_SECRET must be set to at least 32 characters in production.');
+ if(process.env.NODE_ENV==='production'&&!process.env.DATABASE_URL)throw new Error('DATABASE_URL must be configured in production; refusing to start with ephemeral storage.');
+ if(process.env.NODE_ENV==='production'&&!process.env.REDIS_URL)throw new Error('REDIS_URL must be configured in production; refusing to start without the namespaced Redis session store.');
  if(process.env.DATABASE_URL){
   const {Pool}=require('pg');pgPool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.NODE_ENV==='production'?{rejectUnauthorized:false}:undefined,max:5});
   await pgPool.query(`CREATE SCHEMA IF NOT EXISTS "${DB_SCHEMA}"`);
